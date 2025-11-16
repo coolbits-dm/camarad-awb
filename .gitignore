@@ -25,4 +25,4 @@ _sandbox/**/*.pid
 .DS_Store
 Thumbs.db
 _archive/
-_archive/**
+_archive/**_archive/
