@@ -26,3 +26,7 @@ _sandbox/**/*.pid
 Thumbs.db
 _archive/
 _archive/**_archive/
+_archive/
+delta-9/
+delta-9/
+*.log
