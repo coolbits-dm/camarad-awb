@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoolBits – AI Development Studio</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="favicon.ico">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="coolbits-alt.png" alt="CoolBits" class="logo">
+    </header>
+
+    <main>
+      <h1>AI Development Studio</h1>
+      <p>We design and build intelligent products that deliver results.<br>Fast, reliable, beautifully crafted.</p>
+      
+      <div class="chat">
+        <input type="text" placeholder="Ask anything..." id="chat-input">
+        <button onclick="send()">Send</button>
+      </div>
+      
+      <p class="powered">Powered by <a href="https://camarad.ai" target="_blank">Camarad</a></p>
+    </main>
+
+    <footer>
+      <nav class="legal">
+        <a href="/about">About</a>
+        <a href="/legal">Legal</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/contact">Contact</a>
+      </nav>
+      <p>© 2025 CoolBits.ai · Iași, Ro</p>
+      <p class="text-sm text-gray-400 mt-4 flex items-center justify-center gap-1"> <span>Powered by <a href="https://cblm.ai">cbLM</a> · <a href="https://camarad.ai">Camarad</a> · Backed by <a href="https://stripe.com/">Stripe</a></span></p>
+      <p class="text-sm text-gray-400 mt-4 flex items-center justify-center gap-1"> <span>We donate 1% of revenue to remove CO₂ </span><img src="/leaves.svg" width="16" height="16" class="w-4 h-4 opacity-70" alt="Camarad leaf" /></p>
+    </footer>
+  </div>
+
+  <script>
+    function send() {
+      const input = document.getElementById('chat-input');
+      const msg = input.value.trim();
+      if (msg) {
+        alert(`Camarad is thinking: "${msg}"`);
+        input.value = '';
+      }
+    }
+  </script>
+</body>
+</html>

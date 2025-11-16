@@ -1,0 +1,28 @@
+# Node runtime artifacts
+node_modules/
+
+# Environment
+.env
+.env.*
+config/.env.local
+
+# Logs & pids
+*.log
+*.pid
+
+# Build output
+dist/
+coverage/
+
+# Sandbox noise (to be removed in M11)
+_sandbox/**/node_modules/
+_sandbox/**/dist/
+_sandbox/**/*.rts
+_sandbox/**/*.log
+_sandbox/**/*.pid
+
+# OS
+.DS_Store
+Thumbs.db
+_archive/
+_archive/**

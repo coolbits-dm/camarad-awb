@@ -1,0 +1,12 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      [
+        'build',
+        '-t',
+        'europe-west3-docker.pkg.dev/coolbits-ai/camarad/camarad-awb:latest',
+        '.'
+      ]
+
+images:
+  - 'europe-west3-docker.pkg.dev/coolbits-ai/camarad/camarad-awb:latest'

@@ -1,0 +1,7 @@
+_archive/
+_sandbox/
+coolbits/
+coolbits-stripe/
+docs/archive/
+node_modules/
+**/node_modules/

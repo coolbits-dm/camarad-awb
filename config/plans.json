@@ -1,0 +1,35 @@
+{
+  "free": {
+    "id": "free",
+    "name": "Free",
+    "stripe_price_id": null,
+    "limits": {
+      "monthly_cbT": 5000,
+      "max_workspaces": 1,
+      "max_members": 3,
+      "max_panels": 3
+    }
+  },
+  "pro": {
+    "id": "pro",
+    "name": "Pro",
+    "stripe_price_id": "price_pro_default",
+    "limits": {
+      "monthly_cbT": 50000,
+      "max_workspaces": 5,
+      "max_members": 20,
+      "max_panels": 10
+    }
+  },
+  "enterprise": {
+    "id": "enterprise",
+    "name": "Enterprise",
+    "stripe_price_id": "price_enterprise_dynamic",
+    "limits": {
+      "monthly_cbT": 999999,
+      "max_workspaces": 50,
+      "max_members": 200,
+      "max_panels": 50
+    }
+  }
+}

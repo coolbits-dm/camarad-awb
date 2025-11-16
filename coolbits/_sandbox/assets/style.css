@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; overflow:hidden; }
+body { 
+  font-family: 'Inter', sans-serif; 
+  background: #0f0f0f; 
+  color: #e0e0e0; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+}
+
+.container { 
+  width: 100vw; 
+  height: 100vh; 
+  display: grid; 
+  grid-template-rows: auto 1fr auto; 
+  text-align: center; 
+  padding: 2rem;
+}
+
+header, footer { padding: 1.5rem 0; }
+.logo { height: 128px; filter: brightness(0) invert(1); }
+nav a { color: #888; margin: 0 1.2rem; text-decoration: none; font-weight: 500; }
+nav a:hover { color: #00d8ff; }
+
+main h1 { 
+  font-size: 4.5rem; 
+  font-weight: 800; 
+  background: linear-gradient(90deg, #00d8ff, #ff00c8); 
+  -webkit-background-clip: text; 
+  background-clip: text; 
+  color: transparent; 
+  margin-bottom: 1rem;
+}
+main p { font-size: 1.5rem; color: #aaa; margin: 1.5rem 0; line-height: 1.4; }
+
+.chat { 
+  margin: 3rem auto; 
+  max-width: 680px; 
+  display: flex; 
+  border: 2px solid #333; 
+  border-radius: 12px; 
+  overflow: hidden; 
+  background: #1a1a1a;
+}
+#chat-input { 
+  flex: 1; 
+  padding: 1.2rem; 
+  background: transparent; 
+  border: none; 
+  color: #fff; 
+  font-size: 1.1rem; 
+}
+#chat-input::placeholder { color: #666; }
+button { 
+  background: #00d8ff; 
+  color: #000; 
+  border: none; 
+  padding: 0 2rem; 
+  font-weight: 700; 
+  cursor: pointer; 
+  transition: 0.3s;
+}
+button:hover { background: #00ffaa; }
+
+.powered { margin-top: 2rem; font-size: 0.9rem; color: #666; }
+.powered a { color: #00d8ff; text-decoration: none; }
+
+footer .legal a { 
+  color: #666; 
+  margin: 0 1rem; 
+  font-size: 0.9rem; 
+  text-decoration: none;
+}
+footer .legal a:hover { color: #00d8ff; }
+footer p { margin: 0.8rem 0; font-size: 0.85rem; color: #555; }
+.stripe { margin-top: 1rem; font-size: 0.8rem; color: #444; }

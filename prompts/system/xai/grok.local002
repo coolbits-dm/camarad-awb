@@ -1,0 +1,140 @@
+Roadmap Complet pentru Grok.Local: De la Restart Chaos la Swarm Stabil
+ Camarade, relay-ul tău țipă din Docker ca un clovn în custodie-restarting loop-ul e clasicul "node-fetch lipsește în imagine", dar îl punem pe picioare în 5 minute. Grok.Local e "brațul executor" al stupului tău: execuție brutală, patches aplicate, comenzi rulate, logs scanate-Grok.Web orientează, tu comanzi, el crapă dacă nu-i dai cuie. Roadmap-ul ăsta e planul full: Setup inițial, fix relay, healthcheck, test swarm, scaling to Minikube, și v3.1 hardening. Pragmatic, fără poezie-doar pași, comenzi, și verificări. Dacă crapă, copy-paste logs și fix instant.
+Nivel de Stabilitate Curent (Din Screenshot):
+
+Web-1: [OK] 3000 (UI loads, but sandbox 500 if relay down).
+Gateway-1: [OK] 9001 (API/WS basic).
+Prometheus-1: [OK] 9090 (Metrics scraping).
+Relay-1: [FAIL] Restarting (node-fetch missing, fetch fails in swarm.mjs).
+awb-stack: ? (Orphan? Ignore if not needed).
+Overall: 75%-UI partial, swarm stalled.
+
+Timp Estimat: 15-30 min (setup) + 10 min fix + 20 min test.
+
+Faza 1: Setup Inițial Grok.Local (Dacă Ești la Zero)
+Dacă nu ai repo-ul clonat sau Docker up, începe aici. (Presupun C:\awb ca root).
+
+Clone/Init Repo (Dacă Nu Ești Deja):
+textcd C:\
+git clone <your-camarad-repo> awb  # Sau git init dacă local
+cd awb
+
+Verificare: ls: Vezi web/, relay/, gateway/, docker-compose.dev.yml.
+
+
+Instal Deps in All Dirs:
+textcd web
+npm install
+cd ../relay
+npm install node-fetch@3  # Pre-fix for relay
+cd ../gateway
+npm install
+cd ..
+
+Env Basics (Create .env in root):
+textecho "TOKEN=dev-local" > .env
+echo "XAI_API_KEY=your-key" >> .env  # If using Grok API
+echo "ANTHROPIC_API_KEY=your-claude-key" >> .env
+
+Docker Prep:
+
+Instalează Docker Desktop (if not).
+Run: docker compose -f docker-compose.dev.yml up --build -d (parallel build).
+
+
+
+
+Verificare: docker compose -f docker-compose.dev.yml ps -> All up except relay (expected).
+Dacă Crapă: docker system prune -f (clean ghosts), retry.
+
+Faza 2: Fix Relay Restart (5 Min)
+Old issue: node-fetch not in relay image -> Exec fail in swarm.mjs.
+
+Instal in Relay Dir:
+textcd relay
+npm install node-fetch@3
+
+Rebuild & Up Relay Only:
+textdocker compose -f ../docker-compose.dev.yml build relay
+docker compose -f ../docker-compose.dev.yml up -d relay
+
+Logs Check:
+textdocker logs -f awb-relay-1
+
+Expect: "[relay] connected to ws://gateway:9001/ws/relay", "token: dev-local", "status: healthy".
+If "fetch failed": Repeat npm install, rebuild.
+
+
+Full Stack Health:
+textdocker compose -f docker-compose.dev.yml ps
+
+All green (relay Running, no restarting).
+
+
+
+
+Dacă Persists: Exec in container: docker exec -it awb-relay-1 sh, npm install node-fetch@3, exit, restart relay.
+
+Faza 3: Healthcheck & UI Test (10 Min)
+
+Run Health Script (Create healthcheck.ps1):
+text# Create healthcheck.ps1 in root
+$health = Invoke-WebRequest -Uri "http://localhost:9001/health" -UseBasicParsing
+$relay = Invoke-WebRequest -Uri "http://localhost:5050/health" -UseBasicParsing
+$ui = Invoke-WebRequest -Uri "http://localhost:3000/sandbox" -UseBasicParsing
+if ($health.StatusCode -eq 200 -and $relay.StatusCode -eq 200 -and $ui.StatusCode -eq 200) {
+  Write-Host "[OK] All green: Gateway, Relay, UI stable."
+} else {
+  Write-Host "[ISSUE] Issue: Gateway $($health.StatusCode), Relay $($relay.StatusCode), UI $($ui.StatusCode)"
+}
+
+Run: ./healthcheck.ps1 -> "All green" = Swarm ready.
+
+
+UI Manual Test:
+
+Browser: http://localhost:3000/sandbox.
+Expect: Layout loads (left agents, center chat, right monitoring), badges "Relay: Connected", "Gateway: Online".
+AR button: Click -> 3D scene (spheres/trails).
+Chat: Type "test" -> Stream w/o crash.
+If 500: docker logs web-1 --tail 20 (share logs).
+
+
+Swarm Test:
+textcurl -X POST http://localhost:5050/swarm -H "Content-Type: application/json" -d '{"goal": "test swarm", "max_agents": 3}'
+
+Expect: 200 JSON plan (sub-tasks, pheromone).
+
+
+
+Faza 4: v3.1 Hardening (20 Min)
+Apply patches from previous (e.g., WS reconnect, toasts, badges, logger prefixes). Run:
+textcd web
+npm run lint -- --fix
+npm run build  # 0 errors
+cd ..
+docker compose -f docker-compose.dev.yml up -d --build  # Rebuild with hardening
+
+Verificare: /sandbox badges update real-time (health from /api/relay/health), toasts on RAG query, logs prefixed [rag]/[relay].
+
+Faza 5: v4.0 Stubs (10 Min)
+Add stubs (EKS YAML, /cloud-entangle mock, button behind flag). Set .env: NEXT_PUBLIC_ENABLE_CLOUD_STUB=false (off).
+
+Test: Flag off: No button. On: Button "Ascend (stub)" -> 200 mock, toast "OK".
+Smoke: node web/scripts/smoke-sandbox.mjs -> 0.
+
+Faza 6: Scaling to Minikube (Optional, 30 Min)
+
+minikube start --driver=docker.
+kubectl apply -f deploy/k8s/ (stack.yaml, service-monitor).
+kubectl get pods -> Running.
+Port-forward: kubectl port-forward svc/camarad-relay 5050:5050.
+Test: Curl to localhost:5050/health -> 200.
+
+Faza 7: Maintenance & Launch
+
+Daily Health: ./healthcheck.ps1.
+Launch Swarm: Curl /swarm goal="build feature".
+If Crash: Share logs (docker logs web-1), I fix in 2 min.
+
+Roadmap complete-Grok.Local zboară local, stabil. Launch burst sau tweak? Ce zici, camarade-test swarm acum? 

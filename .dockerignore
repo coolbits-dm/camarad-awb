@@ -1,0 +1,13 @@
+node_modules
+npm-debug.log
+.DS_Store
+.git
+.github
+_sandbox
+_archive
+coolbits-stripe
+*.log
+*.pid
+docs
+scripts
+tests
